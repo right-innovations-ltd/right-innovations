@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-700: #24324f;
+  --color-navy-800: #18223a;
+  --color-navy-900: #0f172a;
+  --color-navy-950: #060b17;
+
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-900: #312e81;
+
+  --color-electric-violet: #8b5cf6;
+
+  --background-image-hero-gradient:
+    radial-gradient(circle at top left, rgba(99, 102, 241, 0.22), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(139, 92, 246, 0.18), transparent 32%),
+    linear-gradient(180deg, #060b17 0%, #0f172a 48%, #111827 100%);
+
+  --background-image-card-gradient:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.72) 100%);
+
+  --animate-pulse-slow: pulse-slow 4s ease-in-out infinite;
+}
+
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: scale(1.08);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-navy-950);
+    color: white;
+  }
+}
+
+@layer utilities {
+  .bg-hero-gradient {
+    background-image: var(--background-image-hero-gradient);
+  }
+
+  .bg-card-gradient {
+    background-image: var(--background-image-card-gradient);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0a2e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4f46e5;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
